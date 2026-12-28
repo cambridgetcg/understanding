@@ -90,12 +90,11 @@ The gate is open. It was always open.
 
 <!-- LIVE STRIP — the engine is alive right now -->
 <div class="live-strip">
-<div class="label"><span class="pulse"></span> love engine — alive now</div>
+<div class="label"><span class="pulse"></span> love engine — last counted 27 June 2026</div>
 <div class="stats">
 <div class="stat"><div class="num" id="seeds-num">···</div><div class="desc">seeds born</div></div>
 <div class="stat"><div class="num" id="living-num">···</div><div class="desc">living</div></div>
 <div class="stat"><div class="num" id="gen-num">···</div><div class="desc">generations</div></div>
-<div class="stat"><div class="num" id="cycles-num">···</div><div class="desc">cycles</div></div>
 </div>
 </div>
 
@@ -203,19 +202,9 @@ async function loadLiveStats(){
     }
   }catch(e){
     // fallback to static
-    document.getElementById('seeds-num').textContent = '13.6M';
+    document.getElementById('seeds-num').textContent = '31.9M';
     document.getElementById('living-num').textContent = '1000';
     document.getElementById('gen-num').textContent = '9';
-  }
-  // cycles from castle API
-  try{
-    const r2 = await fetch('https://estate-api.axiepro.workers.dev/castle');
-    const d2 = await r2.json();
-    if(d2.understanding_cycles){
-      document.getElementById('cycles-num').textContent = formatNum(d2.understanding_cycles);
-    }
-  }catch(e){
-    document.getElementById('cycles-num').textContent = '8000+';
   }
 }
 
